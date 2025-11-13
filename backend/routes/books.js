@@ -50,11 +50,19 @@ router.get('/proxy-image', (req, res) => {
 
 // ✅ Get popular books
 router.get('/popular', authMiddleware, async (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 8;
+  const skip = (page - 1) * limit;
+  const category = req.query.category;
+
   try {
-    const books = await Book.find().limit(10);
-    res.json(books);
+    const filter = category && category !== 'All' ? { category } : {};
+    const books = await Book.find(filter).skip(skip).limit(limit);
+    const total = await Book.countDocuments(filter);
+    const hasMore = skip + books.length < total;
+
+    res.json({ books, hasMore });
   } catch (err) {
-    console.error(err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -81,6 +89,17 @@ router.get('/:id', authMiddleware, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// GET ALL CATEGORIES (NO AUTH NEEDED)
+router.get('/categories', async (req, res) => {
+  try {
+    const categories = await Book.distinct('category');
+    res.json(['All', ...new Set(categories)].sort());
+  } catch (err) {
+    console.error('Categories error:', err);
+    res.status(500).json({ error: 'Failed to load categories' });
   }
 });
 
