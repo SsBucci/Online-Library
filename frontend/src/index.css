@@ -76,3 +76,12 @@ header {
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out;
 }
+
+.search-glow {
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+}
+
+/* Logout Button Hover Glow */
+.logout-glow:hover {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}

@@ -108,10 +108,10 @@ const Dashboard = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  return (
-    <div className="page-container pb-10">
-      {/* Search Bar */}
-      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg p-6 w-full">
+    return (
+    <div className="page-container pb-10 relative">
+      {/* Floating Search Bar */}
+      <div className="sticky top-6 z-50 px-6 w-full">
         <div className="max-w-2xl mx-auto relative" ref={searchRef}>
           <input
             type="text"
@@ -119,12 +119,12 @@ const Dashboard = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onFocus={() => setShowDropdown(true)}
-            className="w-full px-5 py-3 rounded-full bg-white/95 backdrop-blur-md border-2 border-white/50 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-indigo-400 text-lg shadow-lg"
+            className="w-full px-6 py-4 rounded-full bg-white/90 backdrop-blur-lg border-2 border-white/40 text-gray-800 placeholder-gray-600 focus:outline-none focus:ring-4 focus:ring-indigo-400 text-lg shadow-2xl transition-all search-glow"
           />
 
-          {/* SEARCH DROPDOWN – NOW SOLID WHITE */}
+          {/* SEARCH DROPDOWN */}
           {showDropdown && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-300 overflow-hidden z-50 animate-fadeIn">
+            <div className="absolute top-full left-0 right-0 mt-3 bg-white rounded-xl shadow-xl border border-gray-300 overflow-hidden z-50 animate-fadeIn">
               {suggestions.length > 0 ? (
                 suggestions.map((book) => (
                   <Link
@@ -155,9 +155,20 @@ const Dashboard = () => {
             </div>
           )}
         </div>
+
+        {/* LOGOUT BUTTON – TOP RIGHT */}
+        <button
+          onClick={() => {
+            localStorage.removeItem('token');
+            window.location.href = '/';
+          }}
+          className="absolute top-0 right-6 bg-gradient-to-r from-red-500 to-pink-600 text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 logout-glow"
+        >
+          Logout
+        </button>
       </div>
 
-      {/* Category Buttons – WHITE TEXT & HIGH CONTRAST */}
+      {/* Category Buttons */}
       <div className="max-w-7xl mx-auto px-6 py-4">
         {categories.length === 0 ? (
           <div className="flex justify-center gap-3">
@@ -194,7 +205,7 @@ const Dashboard = () => {
               key={book._id}
               to={`/read/${book._id}`}
               ref={index === books.length - 1 ? lastBookRef : null}
-              className="group relative bg-white/95叩 backdrop-blur-sm rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-1"
+              className="group relative bg-white/95 backdrop-blur-sm rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-1"
             >
               <div className="aspect-[3/4] w-full bg-gray-100">
                 <img
