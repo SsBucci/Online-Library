@@ -1,3 +1,4 @@
+// frontend/src/components/Login.js
 import { useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
@@ -19,28 +20,28 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-lg w-96">
-        <h2 className="text-2xl mb-4 text-center">Login</h2>
-        <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="mb-4 w-full"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mb-4 w-full"
-        />
-        <button type="submit" className="w-full">Login</button>
-        <p className="text-center mt-4">
-          Don't have an account? <Link to="/signup" className="text-indigo-600">Sign up</Link>
+    <div className="page-container justify-center">
+      <div className="card">
+        <h2>Login to Online Library</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <button type="submit" className="w-full">Login</button>
+        </form>
+        <p className="text-center mt-4 text-gray-600">
+          Don't have an account? <Link to="/signup" className="text-indigo-600 font-bold">Sign up</Link>
         </p>
-      </form>
+      </div>
     </div>
   );
 };

@@ -23,21 +23,33 @@ const Reader = () => {
 
   if (!book) return <div>Loading...</div>;
 
-  return (
-    <div className="p-8 flex flex-col items-center">
-      <h2 className="text-2xl mb-4">{book.title} by {book.author}</h2>
-      <Document file={book.bookUrl} onLoadSuccess={({ numPages }) => setNumPages(numPages)}>
-        <Page pageNumber={pageNumber} />
-      </Document>
-      <p className="mt-4">
-        Page {pageNumber} of {numPages}
-      </p>
-      <div className="flex mt-2">
-        <button onClick={() => setPageNumber(Math.max(1, pageNumber - 1))} className="mr-2">Previous</button>
-        <button onClick={() => setPageNumber(Math.min(numPages, pageNumber + 1))}>Next</button>
-      </div>
+  // frontend/src/components/Reader.js
+    return (
+    <div className="page-container">
+        <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 mt-8">
+        <h2 className="text-3xl font-bold text-indigo-900 mb-6 text-center">{book.title}</h2>
+        <p className="text-center text-gray-600 mb-8">by {book.author}</p>
+        {/* PDF Viewer */}
+        <div className="border-2 border-gray-200 rounded-xl overflow-hidden">
+            <Document file={book.bookUrl} onLoadSuccess={({ numPages }) => setNumPages(numPages)}>
+            <Page pageNumber={pageNumber} className="w-full" />
+            </Document>
+        </div>
+        {/* Controls */}
+        <div className="flex justify-center items-center gap-4 mt-6">
+            <button onClick={() => setPageNumber(Math.max(1, pageNumber - 1))} className="btn px-6">
+            Previous
+            </button>
+            <span className="text-lg font-medium text-indigo-700">
+            Page {pageNumber} of {numPages}
+            </span>
+            <button onClick={() => setPageNumber(Math.min(numPages, pageNumber + 1))} className="btn px-6">
+            Next
+            </button>
+        </div>
+        </div>
     </div>
-  );
+    );
 };
 
 export default Reader;
